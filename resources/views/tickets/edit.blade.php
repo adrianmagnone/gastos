@@ -115,7 +115,7 @@
                 )
             );
 
-            new wrapSelect(`#categoria-${indice}`);
+            new wrapSelectSearch(`#categoria-${indice}`);
             indice++;
         }
 
