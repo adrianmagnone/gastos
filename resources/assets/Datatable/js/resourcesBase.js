@@ -26,6 +26,11 @@ class resourcesBase
         throw new Error("El método estático 'messageEmptyDataTable()' debe ser implementado.");
     }
 
+    static messageErrorDataTable()
+    {
+        throw new Error("El método estático 'messageErrorDataTable()' debe ser implementado.");
+    }
+
     static link(url, text, id)
     {
         throw new Error("El método estático 'link()' debe ser implementado.");
@@ -59,5 +64,10 @@ class resourcesBase
     static ajustDataTableTheme()
     {
         throw new Error("El método estático 'ajustDataTableTheme()' debe ser implementado.");
+    }
+
+    static createModal(id)
+    {
+        throw new Error("El método estático 'createModal()' debe ser implementado.");
     }
 }

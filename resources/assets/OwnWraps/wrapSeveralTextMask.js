@@ -1,7 +1,8 @@
-class wrapSeveralTextMask
+class wrapSeveralTextMask extends wrapInterface
 {
     constructor(selector, functionChaged, applyMask, options = {})
     {
+        super();
         this.selector = $(selector);
 
         this.selector.mask(applyMask, options);

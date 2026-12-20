@@ -1,7 +1,8 @@
-class wrapPeriodo
+class wrapPeriodo extends wrapInterface
 {
 	constructor(selector, functionChaged)
 	{
+        super();
         this.currentValue = '';
         this.functionChaged = functionChaged;
         

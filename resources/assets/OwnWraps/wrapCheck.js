@@ -1,7 +1,8 @@
-class wrapCheck
+class wrapCheck extends wrapInterface
 {
 	constructor(selector, functionChaged)
 	{
+        super();
         this.check = Array.from(document.querySelectorAll("input[type='checkbox']"))
             .filter((element) => element.name === selector);
 

@@ -29,6 +29,7 @@ class OwnSearch {
         this.settings.id_div_principal = this.settings.id_div_principal || `modal_${this.id}`;
         this.settings.dataTableOptions = {
             ...this.settings.dataTableOptions,
+            dom: 'ftp',
             acciones: false,
             keys: true,
             scrollCollapse: false,
@@ -40,10 +41,7 @@ class OwnSearch {
 
         this.datatable = null;
 
-        const idModal = document.getElementById(this.settings.id_div_principal);
-
-        if (idModal)
-            this.modal = tabler.Modal.getOrCreateInstance(idModal);
+        this.modal = renderResources.createModal(this.settings.id_div_principal);
 
         this.configureFieldSelectors();
         this.bindEvents();

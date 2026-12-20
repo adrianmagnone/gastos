@@ -1,7 +1,8 @@
-class wrapMoney
+class wrapMoney extends wrapInterface
 {
     constructor(selector, functionChaged)
     {
+        super();
         this.textBox = $(selector);
 
         if (this.textBox.length == 0 )

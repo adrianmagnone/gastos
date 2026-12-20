@@ -1,7 +1,8 @@
-class wrapCalendar
+class wrapCalendar extends wrapInterface
 {
 	constructor(selector, functionChaged)
 	{
+        super();
         this.currentValue = '';
         this.functionChaged = functionChaged;
         this.element = document.getElementById(selector); 

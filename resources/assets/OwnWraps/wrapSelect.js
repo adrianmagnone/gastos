@@ -1,7 +1,8 @@
-class wrapSelect
+class wrapSelect extends wrapInterface
 {
 	constructor(selector, functionChaged)
 	{
+        super();
         this.selector = $(selector);
 
         if (this.selector.count == 0)
@@ -22,7 +23,9 @@ class wrapSelect
                 selectOnTab: true,
                 valueField: 'id',
                 labelField: 'text',
-                searchField: 'text'
+                searchField: 'text',
+                openOnFocus: true,
+                controlInput: false
             });
 
             //this.select = this.selector.selectize();

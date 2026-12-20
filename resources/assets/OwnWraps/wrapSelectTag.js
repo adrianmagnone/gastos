@@ -1,7 +1,8 @@
-class wrapSelectTag
+class wrapSelectTag extends wrapInterface
 {
 	constructor(selector, functionChaged)
 	{
+        super();        
         this.selector = $(selector);
 
         if (! this.selector.is("select"))

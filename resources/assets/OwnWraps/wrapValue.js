@@ -1,7 +1,8 @@
-class wrapValue
+class wrapValue extends wrapInterface
 {
 	constructor(value, functionChaged)
 	{
+        super();
         this.value = value;
         this.functionChaged = functionChaged;
     }
@@ -27,7 +28,7 @@ class wrapValue
 
     focus()
     {
-      return;
+        return;
     }
 
     show()

@@ -24,12 +24,8 @@ class OwnDatatable {
             keys: false,
             scrollY: "",
             scrollCollapse: false,
-            searchDelay: 350,
             search: {
                 return: false
-            },
-            paging: {
-                type: 'full_numbers'
             },
             language_zeroRecord: false,
             language_emptyTable: false,
@@ -46,12 +42,9 @@ class OwnDatatable {
     init(options) {
         
         this.settings = { ...this.defaults, ...options };
-        this.settings.layout = DatatableLayout.fromDom(this.settings.dom);
-
+        
         this.setupColumns();
         this.createDataTable();
-
-        renderResources.ajustDataTableTheme();
     }
 
     setupColumns() {
@@ -105,7 +98,7 @@ class OwnDatatable {
     createDataTable() {
         const tableElement = document.querySelector(this.selector);
         this.dataTable = new DataTable(tableElement, {
-            layout: this.settings.layout,
+            dom: this.settings.dom,
             pageLength: this.settings.pageLength,
             keys: this.settings.keys,
             scrollY: this.settings.scrollY,
@@ -113,11 +106,8 @@ class OwnDatatable {
             stateSave: true,
             processing: true,
             serverSide: true,
-            searchDelay: this.settings.searchDelay,
+            searchDelay: 350,
             responsive: false,
-            order: this.settings.defaultOrder,
-            deferLoading: this.settings.deferLoading,
-            search: this.settings.search,
             ajax: {
                 url: this.settings.ajaxUrl,
                 data: (d) => this.getAjaxData(d),
@@ -182,24 +172,24 @@ class OwnDatatable {
 
     getLanguageSettings() {
         return {
-            processing: "Procesando...",
-            lengthMenu: "Mostrar _MENU_ registros",
-            zeroRecords: this.settings.language_zeroRecord || renderResources.messageZeroRecordDataTable(),
-            emptyTable: this.settings.language_emptyTable || renderResources.messageEmptyDataTable(),
-            info: "Mostrando del _START_ al _END_ de un total de _TOTAL_.",
-            infoEmpty: "",
-            infoFiltered: "(filtrado de un total de _MAX_ registros)",
-            search: "Buscar:",
-            loadingRecords: "Cargando...",
-            paginate: {
-                first: "<<",
-                last: ">>",
-                next: ">",
-                previous: "<"
+            sProcessing: "Procesando...",
+            sLengthMenu: "Mostrar _MENU_ registros",
+            sZeroRecords: this.settings.language_zeroRecord || renderResources.messageZeroRecordDataTable(),
+            sEmptyTable: this.settings.language_emptyTable || renderResources.messageEmptyDataTable(),
+            sInfo: "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+            sInfoEmpty: "",
+            sInfoFiltered: "(filtrado de un total de _MAX_ registros)",
+            sSearch: "Buscar:",
+            sLoadingRecords: "Cargando...",
+            oPaginate: {
+                sFirst: "Primero",
+                sLast: "Último",
+                sNext: "Siguiente",
+                sPrevious: "Anterior"
             },
-            aria: {
-                sortAscending: ": Ordenar la columna de manera ascendente",
-                sortDescending: ": Ordenar la columna de manera descendente"
+            oAria: {
+                sSortAscending: ": Ordenar la columna de manera ascendente",
+                sSortDescending: ": Ordenar la columna de manera descendente"
             }
         };
     }
@@ -235,10 +225,11 @@ class OwnDatatable {
     }
 
     ajaxUrl(newUrl) {
-        if (this.dataTable) 
+        if (this.dataTable) {
+            if (typeof newUrl === "undefined") {
+                return this.dataTable.ajax.url();
+            }
             this.dataTable.ajax.url(newUrl).load();
-        else
-            this.settings.ajaxUrl = newUrl;
-            
+        }
     }
 }

@@ -1,7 +1,8 @@
-class wrapSeveralSelect
+class wrapSeveralSelect extends wrapInterface
 {
 	constructor(selector, functionChaged)
 	{
+        super();
         document.querySelectorAll(selector).forEach((el)=>{
 			let settings = {
                     valueField: 'id',

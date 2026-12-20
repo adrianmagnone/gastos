@@ -4,7 +4,8 @@ class Main
                 login : 0,
                 base_url: '',
                 tipo_usuario: 0,
-                ellipsis_max: 30
+                ellipsis_max: 30,
+                url_log_datatable: '' 
             };
 
     static init(configuracion)
@@ -80,7 +81,7 @@ class Main
     
     static fechaValida(fecha) {
 
-        if(fecha.length != 10 || fecha.substr_count('/') != 2) 
+        if(fecha.length != 10 || fecha.split('/').length - 1 != 2) 
             return false;
 
         const f = fecha.split('/');
@@ -96,6 +97,20 @@ class Main
                d.getFullYear() == f[2];
     }
 
+    static logErrorDataTable(message)
+    {
+        if (Main.config.url_log_datatable)
+        {
+            XHR.callPostJson({
+                url: Main.url(Main.config.url_log_datatable),
+                data: {
+                    message: message,
+                    url: window.location.href
+                }
+            });
+        }
+    }
+
     static ellipsisMax()
     {
         return Main.config.ellipsis_max;
@@ -103,21 +118,15 @@ class Main
 
     static showModal(selector)
     {
-        const idModal = document.getElementById(selector);
+        const modal = renderResources.createModal(selector);
 
-        if (idModal) {
-            const modal = tabler.Modal.getOrCreateInstance(idModal);
-            modal.show();
-        }
+        modal.show();
     }
 
     static hideModal(selector)
     {
-        const idModal = document.getElementById(selector);
+        const modal = renderResources.createModal(selector);
 
-        if (idModal) {
-            const modal = tabler.Modal.getOrCreateInstance(idModal);
-            modal.hide();
-        }
+        modal.hide();
     }
 }

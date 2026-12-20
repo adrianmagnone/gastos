@@ -1,28 +1,31 @@
-class wrapText
+class wrapText extends wrapInterface
 {
 	constructor(selector, functionChaged)
 	{
-        this.textBox = $(selector);
+        super();
+        this.textBox = document.querySelector(selector);
 
         if (typeof functionChaged === 'function')
         {
-            this.textBox.on('change', () => functionChaged())
+            this.textBox.addEventListener('change', () => functionChaged());
+
+            //this.textBox.on('change', () => functionChaged())
 		};
     }
 
     getValue()
     {
-    	return this.textBox.val();
+    	return this.textBox.value;
     }
 
     getText()
     {
-        return this.textBox.val();
+        return this.textBox.value;
     }
 
     set(value)
     {
-        this.textBox.val(value);
+        this.textBox.value = value;
     }
 
     focus()
@@ -32,11 +35,17 @@ class wrapText
 
     show()
     {
-        this.textBox.closest('div').show();
+        const element = this.textBox.closest('.cmp-text');
+
+        if (element)
+            element.hidden = false;
     }
 
     hide()
     {
-        this.textBox.closest('div').hide();
+        const element = this.textBox.closest('.cmp-text');
+
+        if (element)
+            element.hidden = true;
     }
 };

@@ -1,7 +1,8 @@
-class wrapDropDown
+class wrapDropDown extends wrapInterface
 {
 	constructor(selector, button, estado, functionChaged)
 	{
+        super();
         this.selectorDropdown = selector;
         this.dropdown = $(selector);
         this.button = $(button);

@@ -49,14 +49,20 @@ class renderResources extends resourcesBase
 
     static messageZeroRecordDataTable()
     {
-        const imgError = Main.url('illustrations/undraw_void.svg');
-        return `<img src="${imgError}" style="height: 128px"><h4 class="text-danger">No hay datos disponibles.</strong>`;
+        const notFound = Main.url('illustrations/undraw_void.svg');
+        return `<img src="${notFound}" style="height: 128px"><p>Ups! No hay datos disponibles.</p>`;
     }
 
     static messageEmptyDataTable()
     {
         const notFound = Main.url('illustrations/undraw_void.svg');
         return `<img src="${notFound}" style="height: 128px"><p>Ups! No hay datos disponibles.</p>`;
+    }
+
+    static messageErrorDataTable()
+    {
+        let imgError = Main.url('illustrations/undraw_error.svg');
+        return `<img src="${imgError}" style="height: 128px"><h4 class="text-danger"></i>Ocurrio un error al recuperar los datos.</h4>`;
     }
 
 
@@ -98,5 +104,13 @@ class renderResources extends resourcesBase
     {
         $("#grid_length").addClass('text-muted');
         $('input', '.dt-search').addClass('search-form-control');
+    }
+
+    static createModal(id)
+    {
+        const idModal = document.getElementById(id);
+
+        if (idModal)
+            return tabler.Modal.getOrCreateInstance(idModal);
     }
 }
