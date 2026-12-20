@@ -38,7 +38,7 @@ const files = {
           `${path.assets}/Datatable/js/resourcesBase.js`,
           `${path.assets}/Datatable/js/renderResourcesTabler.js`,
           `${path.assets}/Datatable/js/DatatableLayout.js`,
-          `${path.assets}/Datatable/js/OwnDatatable.js`,
+          `${path.assets}/Datatable/js/OwnDatatable3.js`,
           `${path.assets}/Datatable/js/renderTableCell.js`
      ],
      cssDatatable: [
@@ -53,10 +53,12 @@ const files = {
           `${path.assets}/OwnSearch/OwnSearch.js`
      ],
      jsWrap: [
+          `${path.assets}/OwnWraps/wrapInterface.js`,
           `${path.assets}/OwnWraps/wrapCalendar.js`,
           `${path.assets}/OwnWraps/wrapCheck.js`,
           `${path.assets}/OwnWraps/wrapDropdown.js`,
           `${path.assets}/OwnWraps/wrapMoney.js`,
+          `${path.assets}/OwnWraps/wrapOwnSearch.js`,
           `${path.assets}/OwnWraps/wrapPeriodo.js`,
           `${path.assets}/OwnWraps/wrapSelect.js`,
           `${path.assets}/OwnWraps/wrapSelectSearch.js`,
