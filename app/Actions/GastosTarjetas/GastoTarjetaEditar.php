@@ -79,6 +79,8 @@ class GastoTarjetaEditar extends EditAction
             'cuotas'          => $this->cuotas,
             'importeCuota'    => bcdiv($importeCuota, 1, 2),
             'periodoInicial'  => MiDate::fromFormatTo('d/m/Y', $this->periodoInicial, 'Y-m-d'),
+            'estado'          => App\Enums\EstadosCompraTarjeta::ACTIVA,
+            'tipo'            => App\Enums\TiposCompraTarjeta::COMPRA,
         ];
 
         if (! $this->id)
