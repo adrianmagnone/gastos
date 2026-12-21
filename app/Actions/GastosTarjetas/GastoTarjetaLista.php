@@ -18,6 +18,11 @@ class GastoTarjetaLista extends SelectAction
         return 'GastosTarjetas.Consulta';
     }
 
+    protected function setSelectionFilter(&$query)
+    {
+        $query->where('tipo', \App\Enums\TiposCompraTarjeta::COMPRA);
+    }
+
     protected function setFilterClass()
     {
         return \App\ActionFilters\GastoTarjetaFiltro::class;
