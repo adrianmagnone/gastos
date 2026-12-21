@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
+use App\Enums\EstadosCompraTarjeta;
+use App\Enums\TiposCompraTarjeta;
 use App\Helpers\DateHelper as MiDate;
 use App\Helpers\Formatter;
 
@@ -21,8 +23,25 @@ class CompraTarjeta extends Model
         'importeCuota',
         'cuotas',
         'cuotasPendientes',
-        'periodoInicial'
+        'periodoInicial',
+        'tipo',
+        'estado',
+        'fechaCancelacion',
+        'motivoCancelacion'
     ];
+
+    /**
+    * Get the attributes that should be cast.
+    *
+    * @return array<string, string>
+    */
+    protected function casts(): array
+    {
+        return [
+            'estado'  => EstadosCompraTarjeta::class,
+            'tipo'    => TiposCompraTarjeta::class
+        ];
+    }
 
     public function tarjeta() : \Illuminate\Database\Eloquent\Relations\BelongsTo
     {
@@ -87,6 +106,20 @@ class CompraTarjeta extends Model
     {
         return Attribute::make(
             get: fn () => Formatter::money($this->total)
+        );
+    }
+
+    public function descripcionEstado(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->estado?->label() ?? ''
+        );
+    }
+
+    public function descripcionTipo(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->tipo?->label() ?? ''
         );
     }
 
