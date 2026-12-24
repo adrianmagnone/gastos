@@ -10,7 +10,7 @@
     Resumen
 </a>
 <x-list.button-excel  url="{{ url('debitos_tarjetas/excel') }}" text="Exportar Excel"/>
-<x-list.button-add url="{{ url('debito_tarjeta/nueva') }}" text="Agregar Nuevo"/>
+<x-list.button-add url="{{ url('debito_tarjeta/nuevo') }}" text="Agregar Nuevo"/>
 @endsection
 
 @section('ListFilters')

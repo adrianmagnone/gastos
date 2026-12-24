@@ -9,7 +9,7 @@ class DebitoTarjetaLista extends SelectAction
 {
     function __construct()
     {
-        $this->viewList = 'debito_tarjetas.index';
+        $this->viewList = 'debitos_tarjetas.index';
         parent::__construct(CompraTarjeta::class);
     }
 

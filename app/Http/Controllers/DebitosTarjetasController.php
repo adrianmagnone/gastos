@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 
 use App\Actions\DebitosTarjetas\DebitoTarjetaLista;
-//use App\Actions\DebitosTarjetas\GastoTarjetaEditar;
+use App\Actions\DebitosTarjetas\DebitoTarjetaEditar;
 use App\Actions\DebitosTarjetas\DebitoTarjetaExcel;
 
 
@@ -26,28 +26,28 @@ class DebitosTarjetasController extends Controller
         return $action->runForExport($request);
     }
 
-    // public function create(GastoTarjetaEditar $action)
-    // {
-    //     return $action->runForCreate();
-    // }
+    public function create(DebitoTarjetaEditar $action)
+    {
+        return $action->runForCreate();
+    }
 
-    // public function edit(GastoTarjetaEditar $action, $id = null)
-    // {
-    //     return $action->runForEdit($id);
-    // }
+    public function edit(DebitoTarjetaEditar $action, $id = null)
+    {
+        return $action->runForEdit($id);
+    }
 
-    // public function store(Request $request, GastoTarjetaEditar $action)
-    // {
-    //     return $action->runForSave($request);
-    // }
+    public function store(Request $request, DebitoTarjetaEditar $action)
+    {
+        return $action->runForSave($request);
+    }
 
-    // public function delete(GastoTarjetaEditar $action, $id = null)
-    // {
-    //     return $action->runForDelete($id);
-    // }
+    public function delete(DebitoTarjetaEditar $action, $id = null)
+    {
+        return $action->runForDelete($id);
+    }
 
-    // public function saveDelete(Request $request, GastoTarjetaEditar $action)
-    // {
-    //     return $action->runForSaveDelete($request);
-    // }
+    public function saveDelete(Request $request, DebitoTarjetaEditar $action)
+    {
+        return $action->runForSaveDelete($request);
+    }
 }

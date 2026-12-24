@@ -11,6 +11,7 @@ use App\Http\Controllers\TicketsController;
 use App\Http\Controllers\TareasController;
 
 use App\Http\Controllers\GastosTarjetasController;
+use App\Http\Controllers\DebitosTarjetasController;
 use App\Http\Controllers\PagosTarjetasController;
 
 use App\Http\Controllers\FondosController;
@@ -132,6 +133,16 @@ Route::post('gasto_tarjeta/guardar',            [GastosTarjetasController::class
 Route::get('gasto_tarjeta/editar/{id}',         [GastosTarjetasController::class, 'edit']);
 Route::get('gasto_tarjeta/borrar/{id}',         [GastosTarjetasController::class, 'delete']);
 Route::post('gasto_tarjeta/borrar',             [GastosTarjetasController::class, 'saveDelete'])->name('gasto_tarjeta.borrar');
+
+Route::get('debitos_tarjetas',                  [DebitosTarjetasController::class, 'index'])->name('debitos_tarjetas');
+Route::get('debitos_tarjetas_data/{id?}',       [DebitosTarjetasController::class, 'getData']);
+Route::get('debitos_tarjetas/excel',            [DebitosTarjetasController::class, 'toExcel']);
+Route::get('debito_tarjeta/nuevo',              [DebitosTarjetasController::class, 'create']);
+Route::post('debito_tarjeta/guardar',           [DebitosTarjetasController::class, 'store'])->name('debito_tarjeta.guardar');
+Route::get('debito_tarjeta/editar/{id}',        [DebitosTarjetasController::class, 'edit']);
+Route::get('debito_tarjeta/borrar/{id}',        [DebitosTarjetasController::class, 'delete']);
+Route::post('debito_tarjeta/borrar',            [DebitosTarjetasController::class, 'saveDelete'])->name('debito_tarjeta.borrar');
+
 
 Route::get('resumen_tarjetas',                  [GastosTarjetasController::class, 'resumen'])->name('resumen_tarjetas');
 Route::get('resumen_tarjetas_data/{id?}',       [GastosTarjetasController::class, 'resumenData']);
