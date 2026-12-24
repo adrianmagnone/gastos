@@ -107,7 +107,8 @@
           <div class="dropdown-menu">
             <div class="dropdown-menu-columns">
               <div class="dropdown-menu-column">
-                <a class="dropdown-item" href="{{ route('gastos_tarjetas') }}">Consulta</a>
+                <a class="dropdown-item" href="{{ route('gastos_tarjetas') }}">Compras</a>
+                <a class="dropdown-item" href="{{ route('debitos_tarjetas') }}">Debitos</a>
                 <a class="dropdown-item" href="{{ route('resumen_tarjetas') }}">Resumen</a>
                 <a class="dropdown-item" href="{{ route('pagos_tarjetas') }}">Pagos</a>
               </div>
