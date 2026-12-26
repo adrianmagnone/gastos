@@ -23,8 +23,8 @@
                     <tr>
                         <th>Categoria</th>
                         <th>Descripcion</th>
-                        <th>Cuotas</th>
-                        <th>Importe</th>
+                        <th class="text-center">Importe</th>
+                        <th class="text-center">Cuotas</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -32,8 +32,8 @@
                     <tr>
                         <td>{{ $detalle->compra_categoria }}</td>
                         <td>{{ $detalle->compra_descripcion }}</td>
-                        <td>{{ $detalle->cantidad }}</td>
-                        <td>{{ $detalle->importe_format }}</td>    
+                        <td class="text-end">{{ $detalle->importe_format }}</td>    
+                        <td class="text-center">{{ $detalle->cantidad }}</td>
                     </tr>
                     @endforeach
                 </tbody>
@@ -42,13 +42,13 @@
     </div>
 
     <div class="row">
-        <x-form.plain col="2" label="Total de Seguros" field="totalSeguros" :value="$entity->total_seguros_format" classes="text-end"/>
+        <x-form.plain col="2" label="Total de Seguros" field="totalSeguros" :value="$entity->total_seguros_format" class="text-end"/>
 
-        <x-form.plain col="2" label="Total de Cuotas"  field="totalCuotas"  :value="$entity->total_cuotas_format" classes="text-end"/>
+        <x-form.plain col="2" label="Total de Cuotas"  field="totalCuotas"  :value="$entity->total_cuotas_format" class="text-end"/>
 
-        <x-form.plain col="2" label="Total Gastos"  field="totalGastos"  :value="$entity->total_gastos_format" classes="text-end"/>
+        <x-form.plain col="2" label="Total Gastos"  field="totalGastos"  :value="$entity->total_gastos_format" class="text-end"/>
 
-        <x-form.plain col="2" field="totalPagado" label="Importe Pagado" :value="$entity->total_pagado_format" classes="text-end"/>
+        <x-form.plain col="2" field="totalPagado" label="Importe Pagado" :value="$entity->total_pagado_format" class="text-end"/>
     </div>
 
     @if (! $entity->pasadoGasto)
