@@ -142,6 +142,8 @@ Route::post('debito_tarjeta/guardar',           [DebitosTarjetasController::clas
 Route::get('debito_tarjeta/editar/{id}',        [DebitosTarjetasController::class, 'edit']);
 Route::get('debito_tarjeta/borrar/{id}',        [DebitosTarjetasController::class, 'delete']);
 Route::post('debito_tarjeta/borrar',            [DebitosTarjetasController::class, 'saveDelete'])->name('debito_tarjeta.borrar');
+Route::get('debito_tarjeta/cancelar/{id}',      [DebitosTarjetasController::class, 'cancel'])->name('debito_tarjeta.init_cancelar');
+Route::post('debito_tarjeta/cancelar',          [DebitosTarjetasController::class, 'saveCancel'])->name('debito_tarjeta.cancelar');
 
 
 Route::get('resumen_tarjetas',                  [GastosTarjetasController::class, 'resumen'])->name('resumen_tarjetas');

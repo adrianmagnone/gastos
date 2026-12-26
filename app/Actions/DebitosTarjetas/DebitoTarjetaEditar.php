@@ -5,6 +5,7 @@ namespace App\Actions\DebitosTarjetas;
 use App\Helpers\DateHelper as MiDate;
 use Aiglos\Lba\Actions\EditAction;
 use App\Models\CompraTarjeta;
+use App\Models\DetallePagoTarjeta;
 
 class DebitoTarjetaEditar extends EditAction
 {
@@ -21,6 +22,18 @@ class DebitoTarjetaEditar extends EditAction
 
         $this->updatedMessage = 'El Debito con Tarjeta de Credito se ha editado correctamente!';
         $this->deletedMessage = 'El Debito con Tarjeta de Credito se ha eliminado correctamente!';
+    }
+
+    public function runForDelete($id, $request = null)
+    {
+        $count = DetallePagoTarjeta::where('compra_id', $id)->count();
+
+        if ($count > 0)
+        {
+            return redirect()->route('debito_tarjeta.init_cancelar', ['id' => $id]);
+        }
+
+        return parent::runForDelete($id, $request);
     }
 
     protected function _createModel()
@@ -75,5 +88,4 @@ class DebitoTarjetaEditar extends EditAction
 
         return $record;
 	}
-
 }

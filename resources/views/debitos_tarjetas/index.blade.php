@@ -42,7 +42,7 @@
 			deleteUrl: "{{ asset('debito_tarjeta/borrar') }}",
 			columns: "fecha|descripcion~f|categoria|estado~f|edit~f|delete~f",
 			createdRow: function( row, data, dataIndex ) {
-    			if ( data.cancelada == 1 ) 
+    			if ( data.cancelado == 1 ) 
       				$(row).addClass( 'text-muted' );
   			},
 			stateSave: [

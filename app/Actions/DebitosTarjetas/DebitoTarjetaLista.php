@@ -61,10 +61,10 @@ class DebitoTarjetaLista extends SelectAction
         $record->cuotas        = $modelData->cuotas;
         $record->pendientes    = $modelData->cuotasPendientes;
         $record->estado        = $modelData->descripcionEstado;
-        $record->cancelado     = $modelData->estado?->estaCancelada() ?? false;
+        $record->cancelado     = $modelData->estado?->estaCancelada() ? 1 : 0;
 
-        $record->puedeEditar   = 1;
-        $record->puedeEliminar = 1;
+        $record->puedeEditar   = $record->cancelado ? false : true;
+        $record->puedeEliminar = $record->cancelado ? false : true;
 
         return $record;
     }

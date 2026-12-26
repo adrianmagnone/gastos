@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use App\Actions\DebitosTarjetas\DebitoTarjetaLista;
 use App\Actions\DebitosTarjetas\DebitoTarjetaEditar;
+use App\Actions\DebitosTarjetas\DebitoTarjetaCancelar;
 use App\Actions\DebitosTarjetas\DebitoTarjetaExcel;
 
 
@@ -49,5 +50,15 @@ class DebitosTarjetasController extends Controller
     public function saveDelete(Request $request, DebitoTarjetaEditar $action)
     {
         return $action->runForSaveDelete($request);
+    }
+
+    public function cancel(DebitoTarjetaCancelar $action, $id = null)
+    {
+        return $action->runForEdit($id);
+    }
+
+    public function saveCancel(Request $request, DebitoTarjetaCancelar $action)
+    {
+        return $action->runForSave($request);
     }
 }
