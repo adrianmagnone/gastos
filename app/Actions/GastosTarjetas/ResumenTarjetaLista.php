@@ -5,6 +5,10 @@ namespace App\Actions\GastosTarjetas;
 use Aiglos\Lba\Actions\SelectAction;
 use App\Models\CompraTarjeta;
 use App\Models\PagoTarjeta;
+use App\Models\DetallePagoTarjeta;
+
+use App\Enums\TiposCompraTarjeta;
+use App\Enums\EstadosCompraTarjeta;
 
 use App\Helpers\DateHelper as MiDate;
 use App\Helpers\Formatter;
@@ -39,7 +43,16 @@ class ResumenTarjetaLista extends SelectAction
     protected function getQuery()
     {
         return $this->model
-            ->where('cuotasPendientes', '>', 0);
+            ->where(function ($query) {
+                $query->where(function ($query) {
+                    $query->where('tipo', TiposCompraTarjeta::COMPRA)
+                        ->where('estado', EstadosCompraTarjeta::ACTIVA)
+                        ->where('cuotasPendientes', '>', 0);
+                })->orWhere(function ($query) {
+                    $query->where('tipo', TiposCompraTarjeta::DEBITO)
+                        ->where('estado', EstadosCompraTarjeta::ACTIVA);
+                });
+            });
     }
 
     protected function aditionalDataForList()
@@ -68,27 +81,46 @@ class ResumenTarjetaLista extends SelectAction
     protected function createRecord(&$modelData)
     {
         $cuotas = [];
-        $this->ultimoPago = PagoTarjeta::ultimo();
-        $periodo = $this->ultimoPago->periodoPago;
-        $inicio  = MiDate::object($modelData->periodoInicial);
-        $numeroCuota  = 0;
 
-        for ($i = 0; $i < 12; $i++)
-        { 
-            $periodo = MiDate::addMonths(1, $periodo);
-            $fechaPeriodo = MiDate::object($periodo);
+        if ($modelData->tipo === TiposCompraTarjeta::COMPRA)
+        {
+            $this->ultimoPago = PagoTarjeta::ultimo();
+            $periodo = $this->ultimoPago->periodoPago;
+            $inicio  = MiDate::object($modelData->periodoInicial);
+            $numeroCuota  = 0;
 
-            if ($inicio > $fechaPeriodo)
-                $cuotas[$i] = 0;
-            else
-            {
-                if ($numeroCuota < $modelData->cuotasPendientes)
-                {
-                    $cuotas[$i] = $modelData->importeCuota;    
-                    $numeroCuota++;
-                }
-                else
+            for ($i = 0; $i < 12; $i++)
+            { 
+                $periodo = MiDate::addMonths(1, $periodo);
+                $fechaPeriodo = MiDate::object($periodo);
+
+                if ($inicio > $fechaPeriodo)
                     $cuotas[$i] = 0;
+                else
+                {
+                    if ($numeroCuota < $modelData->cuotasPendientes)
+                    {
+                        $cuotas[$i] = $modelData->importeCuota;    
+                        $numeroCuota++;
+                    }
+                    else
+                        $cuotas[$i] = 0;
+                }
+            }
+        }
+
+        if ($modelData->tipo === TiposCompraTarjeta::DEBITO)
+        {
+            $modelData->descripcion = 'DEBITO - ' . $modelData->descripcion; 
+            
+            for ($i = 0; $i < 12; $i++)
+                $cuotas[$i] = 0;
+            
+            $detallePago = DetallePagoTarjeta::where('compra_id', $modelData->id)->orderByDesc('id')->first();
+            if ($detallePago)
+            {
+                $modelData->total = $detallePago->importe;
+                $cuotas[0] = $detallePago->importe;
             }
         }
         
