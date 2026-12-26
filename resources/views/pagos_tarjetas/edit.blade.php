@@ -16,9 +16,7 @@
     <x-list.table columns="|Categoria|Descripcion|Cuota|Importe Cuota|Cantidad|Pagado" acciones="0" :id="false" />
 
     <div class="row">
-        <div class="col-8"></div>
-
-        <x-form.money col="2" label="Total de Seguros" id="seguros" field="totalSeguros" id="importeSeguros" value="0,00" />
+        <div class="col-10"></div>
 
         <x-form.money col="2" label="Total de Cuotas" id="cuotas" field="totalCuotas"  id="importeCuotas" value="0,00" />
     </div>
@@ -46,7 +44,6 @@
         const objPago     = new Pago(),
               $tabla      = new OwnDatatable("#grid"),
               fecha       = new wrapCalendar('fecha'),
-			  seguros     = new wrapMoney("#importeSeguros", null),
 			  cuotas      = new wrapMoney("#importeCuotas", null),
 			  total       = new wrapMoney("#total", null),
               periodo     = new wrapCalendar('periodo', () => $tabla.reload()),

@@ -31,6 +31,13 @@ class DetallePagoTarjeta extends Model
         );
     }
 
+    public function importeEdit(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Formatter::decimalNumber($this->importe)
+        );
+    }
+
     public function compraDescripcion(): Attribute
     {
         return Attribute::make(

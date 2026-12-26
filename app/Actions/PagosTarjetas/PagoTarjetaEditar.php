@@ -8,6 +8,7 @@ use Aiglos\Lba\Actions\EditAction;
 use App\Models\CompraTarjeta;
 use App\Models\PagoTarjeta;
 use App\Models\DetallePagoTarjeta;
+use App\Enums\TiposCompraTarjeta;
 
 class PagoTarjetaEditar extends EditAction
 {
@@ -37,7 +38,7 @@ class PagoTarjetaEditar extends EditAction
         return [
             'totalCuotas'  => $this->toDecimal('totalCuotas'),
             'totalPagado'  => $this->toDecimal('totalPagado'),
-            'totalSeguros' => $this->toDecimal('totalSeguros')
+            //'totalSeguros' => $this->toDecimal('totalSeguros')
         ];
     }
 
@@ -49,7 +50,6 @@ class PagoTarjetaEditar extends EditAction
             'fechaPago'       => ['date_format:d/m/Y', 'nullable'],
             'totalCuotas'     => ['numeric', 'decimal:2', 'required', 'gt:0'],
             'totalPagado'     => ['numeric', 'decimal:2', 'required', 'gt:0'],
-            'totalSeguros'    => ['numeric', 'decimal:2', 'required'],
         ];
     }
 
@@ -61,7 +61,7 @@ class PagoTarjetaEditar extends EditAction
             'fechaPago'       => $this->dateOrNull('fechaPago'),
             'totalCuotas'     => $this->totalCuotas,
             'totalPagado'     => $this->totalPagado,
-            'totalSeguros'    => $this->totalSeguros
+            'totalSeguros'    => 0
         ];
 	}
 
@@ -71,8 +71,11 @@ class PagoTarjetaEditar extends EditAction
         {
             $gasto = CompraTarjeta::find($id);
 
-            $gasto->cuotasPendientes -= (int)$this->cantidad[$id];
-            $gasto->save();
+            if ($gasto->tipo === TiposCompraTarjeta::COMPRA)
+            {
+                $gasto->cuotasPendientes -= (int)$this->cantidad[$id];
+                $gasto->save();
+            }
 
             $detalle = [
                 'pago_id'   => $entidad->id,
