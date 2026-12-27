@@ -80,6 +80,7 @@ class TicketEditar extends EditAction
             'movimientos'  => ['required', 'array', 'min:1'],
             'movimientos.*.categoria'   => ['numeric', 'integer', 'required', 'exists:categorias,id'],
             'movimientos.*.importe'     => ['required'],
+            'movimientos.*.ignorar'     => ['in:on', 'nullable'],
             'movimientos.*.observacion' => ['string', 'nullable' ]
         ];
     }
@@ -112,7 +113,7 @@ class TicketEditar extends EditAction
             {
                 $detalle = [
                     'fecha'        => $entidad->fecha,
-                    'tipo'         => $entidad->tipo,
+                    'tipo'         => (isset($movimiento['ignorar'])) ? TiposMovimiento::IGNORAR : $entidad->tipo,
                     'ticket_id'    => $entidad->id,
                     'categoria_id' => $movimiento['categoria'],
                     'descripcion'  => $movimiento['observacion'],

@@ -37,6 +37,7 @@
                 <thead>
                     <th>Categoria</th>
                     <th>Importe</th>
+                    <th>Ignorar</th>
                     <th>Observacion</th>
                     <th></th>
                 </thead>
@@ -79,12 +80,14 @@
                 .attr("name", `movimientos[${indice}][categoria]`)
                 .attr("id", `categoria-${indice}`)
                 .val(movimiento.categoria ?? "0");
+
             // Conserva el ID al editar; las filas nuevas envían el campo vacío.
             const $id = $("<input>", {
                 type: "hidden",
                 name: `movimientos[${indice}][id]`,
                 value: movimiento.id ?? ""
             });
+
             const $importeMovimiento = $("<input>", {
                 type: "text",
                 name: `movimientos[${indice}][importe]`,
@@ -92,12 +95,22 @@
             });
             $importeMovimiento.mask("#.##0,00", {reverse: true, placeholder: "0,00" });
             $importeMovimiento.val($importeMovimiento.masked(movimiento.importe ?? ""));
+
+            const $ignorar = $("<input>", {
+                type: "checkbox",
+                name: `movimientos[${indice}][ignorar]`,
+                class: "form-check-input check-ignorar",
+            });            
+            if (tipo.getValue() == 3)
+                $ignorar.prop('checked', true);
+
             const $observacion = $("<input>", {
                 type: "text",
                 name: `movimientos[${indice}][observacion]`,
                 class: "form-control form-control-sm",
                 value: movimiento.observacion ?? ""
             });
+            
             const $eliminar = (movimiento.id)
                                 ? $("<span>")
                                 : $("<button>", {
@@ -110,6 +123,7 @@
                 $("<tr>").append(
                     $("<td>").append($id, $categoria),
                     $("<td>").append($importeMovimiento),
+                    $("<td>").append($ignorar),
                     $("<td>").append($observacion),
                     $("<td>").append($eliminar)
                 )

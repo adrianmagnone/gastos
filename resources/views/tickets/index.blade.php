@@ -47,10 +47,17 @@
                         if (row.tipo == 1)
                             return '<span class="text-success" title="Ingreso"><i class="icon ti ti-cash"></i></span>';
                         if (row.tipo == 2)
-                            return '<span class="text-danger" title="Gasto"><i class="icon ti ti-cash-off"></i></span>'
+                            return '<span class="text-danger" title="Gasto"><i class="icon ti ti-cash-off"></i></span>';
+						if (row.tipo == 3)
+                            return '<span class="text-secondary" title="Ignorar"><i class="icon ti ti-cash-off"></i></span>';
+						return '';
     				}
   				}
 			],
+			createdRow: function( row, data, dataIndex ) {
+    			if ( data.tipo == 3 ) 
+      				$(row).addClass( 'text-muted' );
+  			},
 			stateSave: [
                 { key: "tipo",            control: selectTipo       },
 				{ key: "fechaDesde",      control: fechaDesde,      parentKey: "fecha"       },

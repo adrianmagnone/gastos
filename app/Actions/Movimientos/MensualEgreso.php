@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Aiglos\Lba\Actions\SelectAction;
 use App\Models\Categoria;
 use App\Models\Movimiento;
+use App\Enums\TiposMovimiento;
 
 use App\Helpers\DateHelper as MiDate;
 use App\Helpers\Formatter;
@@ -61,7 +62,7 @@ class MensualEgreso extends SelectAction
         ];
         $total = 0;
 
-        $gastos = Movimiento::where('tipo', 2)
+        $gastos = Movimiento::where('tipo', TiposMovimiento::GASTO)
                             ->where('categoria_id', $modelData->id)
                             ->whereRaw('MONTH(fecha) = ' . $this->fechaPeriodo->month)
                             ->whereRaw('YEAR(fecha) = ' . $this->fechaPeriodo->year)

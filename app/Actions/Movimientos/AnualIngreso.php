@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\DB;
 use Aiglos\Lba\Actions\SelectAction;
 use App\Models\Categoria;
 use App\Models\ResumenAnual;
+use App\Enums\TiposMovimiento;
 
 use App\Helpers\DateHelper as MiDate;
 use App\Helpers\Formatter;
@@ -64,7 +65,7 @@ class AnualIngreso extends SelectAction
         ];
         $total = 0;
 
-        $gastos = ResumenAnual::where('tipo', 1)
+        $gastos = ResumenAnual::where('tipo', TiposMovimiento::INGRESO)
                             ->where('categoria_id', $modelData->id)
                             ->whereRaw('anio = ' . $this->anio)
                             ->groupBy('mes')
