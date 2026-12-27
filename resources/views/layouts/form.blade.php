@@ -17,10 +17,10 @@
             <div class="col">
                 <!-- Page pre-title -->
                 <div class="page-pretitle">
-                    @yield('FormPreTittle')
+                    @yield('CustomPreTittle')
                 </div>
                 <h2 class="page-title">
-                    @yield('FormTittle')
+                    @yield('CustomTittle')
                 </h2>
             </div>
         </div>
@@ -47,10 +47,10 @@
                         @if (Session::has('update_message'))
                         <x-alert tipo="success" mensaje="{{ Session::pull('update_message') }}" icono="icon ti ti-check" />       
                         @endif
-                        @yield('FormBody')
+                        @yield('CustomBody')
                     </div>
                     <div class="card-footer text-end">
-                        @yield('FormFooter')
+                        @yield('CustomFooter')
                     </div>
                 </form>
             </div>

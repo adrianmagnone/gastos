@@ -22,7 +22,7 @@
 @endsection
 
 @section('ListBody')
-<x-list.table columns="Fecha|Descripción|Categoria|Total|Importe Cuota|Cuotas|Pendientes" acciones="2" :id="false"/>
+<x-list.table columns="Fecha|Descripción|Categoria|Total|Importe Cuota|Cuotas|Pendientes" acciones="3" :id="false"/>
 @endsection
 
 @section('ListBundles')
@@ -40,11 +40,15 @@
 			ajaxUrl: "{{ asset('gastos_tarjetas_data') }}",
 			editUrl: "{{ asset('gasto_tarjeta/editar') }}",
 			deleteUrl: "{{ asset('gasto_tarjeta/borrar') }}",
-			columns: "fecha|descripcion~f|categoria|total|importe_cuota~f|cuotas|pendientes|edit~f|delete~f",
+			columns: "fecha|descripcion~f|categoria|total|importe_cuota~f|cuotas|pendientes|consulta~f|edit~f|delete~f",
 			columnDefs: [
 				{ data: "cuotas",         className: "text-center" },
 				{ data: "importe_cuota",  className: "text-end text-nowrap font-monospace fw-medium"    },
 				{ data: "total",          className: "text-end text-nowrap font-monospace fw-medium"    },
+				{ 
+				  data: "consulta",
+				  render: ( data, type, row, meta ) => renderTableCell.urlIconOrBlank({ condicion: true, icono: 'contract', titulo: 'Consultar', url: `gasto_tarjeta/consultar/${row.id}` })
+				},
 				{
     				data: "pendientes",
     				render: function( data, type, row, meta ) {

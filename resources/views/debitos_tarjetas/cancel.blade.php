@@ -1,8 +1,8 @@
 @extends($layout)
 
-@section('FormTittle', $pageTittle)
+@section('CustomTittle', $pageTittle)
 
-@section ('FormBody')
+@section ('CustomBody')
     <x-form.hide field="id" :value="$entity->id" />
 
     <div class="row">
@@ -26,7 +26,7 @@
     </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Guardar" :returnUrl="$returnUrl" :deleteText="$deleteText" :$action />
 @endsection
 

@@ -1,9 +1,9 @@
 @extends('layouts.form')
 
-@section('FormPreTittle', ($entity->id) ? 'Editar' : 'Agregar')
-@section('FormTittle', 'Movimiento de Fondo')
+@section('CustomPreTittle', ($entity->id) ? 'Editar' : 'Agregar')
+@section('CustomTittle', 'Movimiento de Fondo')
 
-@section ('FormBody')
+@section ('CustomBody')
     <x-form.hide field="id" :value="$entity->id" />
 
     <div class="row">
@@ -27,7 +27,7 @@
     </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Guardar" :returnUrl="$returnUrl" />
 @endsection
 

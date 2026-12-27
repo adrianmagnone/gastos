@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Importar Egresos')
-@section('FormPreTittle', 'Importar archivo')
-@section('FormTittle', 'Egresos')
+@section('CustomPreTittle', 'Importar archivo')
+@section('CustomTittle', 'Egresos')
 
-@section('FormBody')
+@section('CustomBody')
 
 <div class="row">
     <x-form.select col="3" field="banco" id="banco" label="Banco" :options="$listaBancos" value=""/>
@@ -13,7 +13,7 @@
 </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Procesar Archivo" :returnUrl="$returnUrl" />
 @endsection
 

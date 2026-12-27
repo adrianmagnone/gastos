@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Imputar')
-@section('FormPreTittle', 'Imputar')
-@section('FormTittle', 'Movimiento de Cuenta Corriente')
+@section('CustomPreTittle', 'Imputar')
+@section('CustomTittle', 'Movimiento de Cuenta Corriente')
 
-@section ('FormBody')
+@section ('CustomBody')
     <x-form.hide field="id" :value="$entity->id" />
     <x-form.hide field="saldo" :value="$entity->saldo" />
     <x-form.hide field="nuevoSaldo" :value="$entity->saldo" />
@@ -66,7 +66,7 @@
     </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Guardar" :returnUrl="$returnUrl" />
 @endsection
 

@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Editar Monotributo')
-@section('FormPreTittle', ($entity->id) ? 'Editar' : 'Agregar')
-@section('FormTittle', 'Categoria de Monotributo')
+@section('CustomPreTittle', ($entity->id) ? 'Editar' : 'Agregar')
+@section('CustomTittle', 'Categoria de Monotributo')
 
-@section ('FormBody')
+@section ('CustomBody')
     <x-form.hide field="id" :value="$entity->id" />
 
     <x-form.text col="1" field="categoria" label="Categoria" :value="$entity->categoria" autofocus="true"/>
@@ -20,7 +20,7 @@
     
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Guardar" :returnUrl="$returnUrl" />
 @endsection
 

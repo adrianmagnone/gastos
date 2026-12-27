@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Importar Movimiento')
-@section('FormPreTittle', 'Importar archivo')
-@section('FormTittle', 'Incorporacion de Ingresos')
+@section('CustomPreTittle', 'Importar archivo')
+@section('CustomTittle', 'Incorporacion de Ingresos')
 
-@section('FormBody')
+@section('CustomBody')
 
 <div class="row">
     <x-form.search col="4" label="Categoria" field="categoria" columnas="#|Nombre" titulo-modal="Seleccionar Categoria" value=""/>
@@ -43,7 +43,7 @@
 </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Finalizar" :returnUrl="$returnUrl" />
 @endsection
 

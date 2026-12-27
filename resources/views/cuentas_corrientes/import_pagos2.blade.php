@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Importar Pagos')
-@section('FormPreTittle', 'Importar archivo')
-@section('FormTittle', 'Pagos Bancarios - Paso 2')
+@section('CustomPreTittle', 'Importar archivo')
+@section('CustomTittle', 'Pagos Bancarios - Paso 2')
 
-@section('FormBody')
+@section('CustomBody')
 
 <div class="row">
     <x-form.select col="3" label="Cuenta" field="cuenta_id" id="cuenta" value="" :options="$cuentas" fieldValue="id" fieldText="nombre" />
@@ -47,7 +47,7 @@
 </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Finalizar" :returnUrl="$returnUrl" />
 @endsection
 

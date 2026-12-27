@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
-@section('FormPreTittle', 'Imputar')
-@section('FormTittle', 'Movimiento de Fondo')
+@section('CustomPreTittle', 'Imputar')
+@section('CustomTittle', 'Movimiento de Fondo')
 
 
-@section ('FormBody')
+@section ('CustomBody')
     <x-form.hide field="id" :value="$entity->id" />
     <x-form.hide field="saldo" :value="$saldo" :force="true" />
     @foreach ($imputaciones as $imputacion)
@@ -60,7 +60,7 @@
     </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Guardar" :returnUrl="$returnUrl" />
 @endsection
 

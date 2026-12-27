@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Importar Movimiento')
-@section('FormPreTittle', 'Importar archivo')
-@section('FormTittle', 'Incorporacion de Egresos')
+@section('CustomPreTittle', 'Importar archivo')
+@section('CustomTittle', 'Incorporacion de Egresos')
 
-@section('FormBody')
+@section('CustomBody')
 <div class="row">
     <table class="table compact card-table w-100 table-hover dataTable no-footer">
         <thead>
@@ -67,7 +67,7 @@
 </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Finalizar" :returnUrl="$returnUrl" />
 @endsection
 

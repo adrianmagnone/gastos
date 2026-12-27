@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Importar Movimientos')
-@section('FormPreTittle', 'Importar archivo')
-@section('FormTittle', 'Facturación AFIP - Paso 2')
+@section('CustomPreTittle', 'Importar archivo')
+@section('CustomTittle', 'Facturación AFIP - Paso 2')
 
-@section('FormBody')
+@section('CustomBody')
 
 <x-form.hide field="cuenta_id" :value="$cuenta_id" />
 
@@ -67,7 +67,7 @@
 </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Finalizar" :returnUrl="$returnUrl" />
 @endsection
 

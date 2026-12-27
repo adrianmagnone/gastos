@@ -1,10 +1,10 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Gastos')
-@section('FormPreTittle', 'Crear')
-@section('FormTittle', 'Gasto Administrativo')
+@section('CustomPreTittle', 'Crear')
+@section('CustomTittle', 'Gasto Administrativo')
 
-@section ('FormBody')
+@section ('CustomBody')
     <x-form.hide field="idMovimiento" :value="$movimiento->id" />
     <x-form.hide field="cuenta_id" :value="$movimiento->cuenta_id" />
     <x-form.hide field="tipoDocumento" :value="$movimiento->tipoDocumento" />
@@ -36,7 +36,7 @@
     </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Guardar" :returnUrl="$returnUrl" />
 @endsection
 

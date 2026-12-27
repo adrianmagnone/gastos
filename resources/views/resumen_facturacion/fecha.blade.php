@@ -1,9 +1,9 @@
 @extends('layouts.form')
 
 @section('PageTittle', 'Actualizar Resumen Facturación')
-@section('FormTittle', 'Actualizar Resumen Facturación')
+@section('CustomTittle', 'Actualizar Resumen Facturación')
 
-@section ('FormBody')
+@section ('CustomBody')
 
     <div class="row">
         <x-form.date col="2" field="fecha" id="fecha" label="Fecha" :value="$fecha" />
@@ -12,7 +12,7 @@
     </div>
 @endsection
 
-@section('FormFooter')
+@section('CustomFooter')
     <x-form.submit text="Actualizar Resumen" returnUrl="{{ route('resumen_facturacion') }}" />
 @endsection
 
