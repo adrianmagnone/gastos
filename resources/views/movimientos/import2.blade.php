@@ -32,7 +32,7 @@
                 </td>
                 <td>{{ $movimiento['fecha'] }}</td>
                 <td>{{ $movimiento['descripcion'] }}</td>
-                <td class="text-end">{{ $movimiento['importeFormat'] }}</td>
+                <td class="text-nowrap font-monospace fw-medium text-end">{{ $movimiento['importeFormat'] }}</td>
                 <td>
                     <input type="text" class="form-control form-control-sm" name="observacion[{{ $loop->index }}]" maxlength="10" value="" style="width: 200px;" >
                 </td>

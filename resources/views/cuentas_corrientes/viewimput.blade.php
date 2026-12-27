@@ -38,8 +38,8 @@
                 <tr>
                     <td>{{ $imputacion->{$field}->fecha_format }}</td>
                     <td>{{ $imputacion->{$field}->comprobante }}</td>
-                    <td class="text-end">$ {{ $imputacion->{$field}->importe_format }}</td>
-                    <td class="text-end">$ {{ $imputacion->importe_format }}</td>
+                    <td class="text-nowrap font-monospace fw-medium text-end">$ {{ $imputacion->{$field}->importe_format }}</td>
+                    <td class="text-nowrap font-monospace fw-medium text-end">$ {{ $imputacion->importe_format }}</td>
                 </tr>
             @endforeach
             </tbody>

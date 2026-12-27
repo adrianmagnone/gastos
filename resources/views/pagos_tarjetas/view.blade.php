@@ -32,7 +32,7 @@
                     <tr>
                         <td>{{ $detalle->compra_categoria }}</td>
                         <td>{{ $detalle->compra_descripcion }}</td>
-                        <td class="text-end">{{ $detalle->importe_format }}</td>    
+                        <td class="text-nowrap font-monospace fw-medium text-end">{{ $detalle->importe_format }}</td>    
                         <td class="text-center">{{ $detalle->cantidad }}</td>
                     </tr>
                     @endforeach

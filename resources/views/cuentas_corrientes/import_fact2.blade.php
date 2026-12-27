@@ -34,7 +34,7 @@
                     <td>{{ $movimiento['codDocumento'] }}</td>
                     <td class="text-end">{{ $movimiento['idComprador'] }}</td>
                     <td>{{ $movimiento['nombreComprador'] }}</td>
-                    <td class="text-end">{{ $movimiento['importe_f'] }}</td>
+                    <td class="text-nowrap font-monospace fw-medium text-end">{{ $movimiento['importe_f'] }}</td>
                     <td>
                         @if ($movimiento['confirmado'] == 1)
                             <i class="icon ti ti-circle-check text-success"></i>
