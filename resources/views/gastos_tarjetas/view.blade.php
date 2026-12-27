@@ -5,6 +5,16 @@
 @section ('CustomBody')
     <x-form.hide field="id" :value="$entity->id" />
 
+    @if($entity->estaCancelado())
+        <x-form.sep tittle="El Debito esta CANCELADO" text-color="text-danger"/>
+
+        <div class="row">
+            <x-form.plain col="4" field="fechaCancelacion" label="Fecha Cancelación" :value="$entity->fechaCancelacionFormat" class="bg-red-lt"/>
+
+            <x-form.plain col="8" field="motivoCancelacion" label="Motivo Cancelación" :value="$entity->motivoCancelacion" class="bg-red-lt" />
+        </div>
+    @endif
+
     <div class="row">
         <x-form.date col="2" field="fecha" id="fecha" label="Fecha" :value="$entity->fecha_format" :$action />
 
@@ -59,16 +69,3 @@
     <x-form.submit text="Guardar" :returnUrl="$returnUrl" :$action />
 @endsection
 
-@section('Bundles')
-<x-bundle src="wraps" />
-@endsection
-
-@section('PageJs')
-<script type="text/javascript">
-    init = function($) {
-        let fecha       = new wrapCalendar('fecha'),
-            importe     = new wrapMoney("#importe", null),
-            periodo     = new wrapCalendar('periodo');
-    }
-</script>
-@endsection
