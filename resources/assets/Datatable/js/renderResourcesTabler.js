@@ -24,7 +24,7 @@ class renderResources extends resourcesBase
             left: 'icon ti ti-arrow-left',
             right:'icon ti ti-arrow-right',
             null: 'icon ti ti-file-x',
-            contract: 'ti ti-file-description',
+            contract: 'icon ti ti-file-description',
             info:  'icon ti ti-info-circle',
             dolar: 'icon ti ti-file-dollar',
             die: 'icon ti ti-coffin',
