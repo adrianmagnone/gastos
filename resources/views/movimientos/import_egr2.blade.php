@@ -18,7 +18,7 @@
         </thead>
         <tbody>
             @foreach ($data as $movimiento)
-            <tr>
+            <tr @if ($movimiento['sugeridos']->count() > 0) class="text-muted" @endif>
                 <td>
                     @if ($movimiento['sugeridos']->count() == 0)
                         <input class="form-check-input check-ingreso" type="checkbox" name="check[{{ $loop->index }}]" checked >
@@ -31,7 +31,7 @@
                 </td>
                 <td>{{ $movimiento['fecha'] }}</td>
                 <td>{{ $movimiento['descripcion'] }}</td>
-                <td class="text-end">{{ $movimiento['importeFormat'] }}</td>
+                <td class="text-nowrap font-monospace fw-medium text-end">{{ $movimiento['importeFormat'] }}</td>
                 <td>
                     <select name="formaPago[{{ $loop->index }}]" class="select-formaPago formaPago form-control form-control-sm" style="width: 250px;">
                     @foreach ($formasPagos as $id => $formaPago)
@@ -53,7 +53,7 @@
             </tr>
                 @if ($movimiento['sugeridos']->count() > 0)
                     @foreach ($movimiento['sugeridos'] as $sugerido)
-                        <tr>
+                        <tr class="text-muted">
                             <td></td>
                             <td colspan="6">
                                 <strong>Sugerido:</strong> {{ $sugerido->fecha_format }} {{ $sugerido->descripcion_categoria}} {{ $sugerido->descripcion }} {{ $sugerido->descripcion_tipo_pago }}
@@ -80,6 +80,15 @@
     init = function($) {
         let formasPagos = new wrapSeveralSelect(".select-formaPago", null),
             categorias  = new wrapSeveralSelect(".select-categoria", null);
+
+        $(document).on("change", ".check-ingreso", (event) => {
+            const row = event.target.closest('tr');
+
+            if (event.target.checked)
+                row.classList.remove('text-muted');
+            else
+                row.classList.add('text-muted');
+        });
     }
 </script>
 @endsection
