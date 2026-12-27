@@ -81,6 +81,13 @@ class CompraTarjeta extends Model
         );
     }
 
+    public function fechaCancelacionFormat(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => MiDate::toFormat($this->fechaCancelacion, 'd/m/Y')
+        );
+    }
+
     public function totalFormat(): Attribute
     {
         return Attribute::make(
@@ -121,6 +128,11 @@ class CompraTarjeta extends Model
         return Attribute::make(
             get: fn () => $this->tipo?->label() ?? ''
         );
+    }
+
+    public function estaCancelado(): bool
+    {
+        return $this->estado?->estaCancelada() ?? false;
     }
 
     public function sePuedeEliminar()

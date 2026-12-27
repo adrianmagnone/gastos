@@ -22,7 +22,7 @@
 @endsection
 
 @section('ListBody')
-<x-list.table columns="Fecha|Descripción|Categoria|Estado" acciones="2" :id="false"/>
+<x-list.table columns="Fecha|Descripción|Categoria|Estado" acciones="3" :id="false"/>
 @endsection
 
 @section('ListBundles')
@@ -40,7 +40,13 @@
 			ajaxUrl: "{{ asset('debitos_tarjetas_data') }}",
 			editUrl: "{{ asset('debito_tarjeta/editar') }}",
 			deleteUrl: "{{ asset('debito_tarjeta/borrar') }}",
-			columns: "fecha|descripcion~f|categoria|estado~f|edit~f|delete~f",
+			columns: "fecha|descripcion~f|categoria|estado~f|consulta~f|edit~f|delete~f",
+			columnDefs: [
+				{ 
+				  data: "consulta",
+				  render: ( data, type, row, meta ) => renderTableCell.urlIconOrBlank({ condicion: true, icono: 'contract', titulo: 'Consultar', url: `debito_tarjeta/consultar/${row.id}` })
+				}
+			],
 			createdRow: function( row, data, dataIndex ) {
     			if ( data.cancelado == 1 ) 
       				$(row).addClass( 'text-muted' );

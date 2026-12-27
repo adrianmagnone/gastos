@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use App\Actions\DebitosTarjetas\DebitoTarjetaLista;
 use App\Actions\DebitosTarjetas\DebitoTarjetaEditar;
 use App\Actions\DebitosTarjetas\DebitoTarjetaCancelar;
+use App\Actions\DebitosTarjetas\DebitoTarjetaConsultar;
 use App\Actions\DebitosTarjetas\DebitoTarjetaExcel;
 
 
@@ -25,6 +26,11 @@ class DebitosTarjetasController extends Controller
     public function toExcel(Request $request, DebitoTarjetaExcel $action)
     {
         return $action->runForExport($request);
+    }
+
+    public function view(DebitoTarjetaConsultar $action, $id = null)
+    {
+        return $action->runForView($id);
     }
 
     public function create(DebitoTarjetaEditar $action)
