@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 use App\Actions\GastosTarjetas\GastoTarjetaLista;
 use App\Actions\GastosTarjetas\GastoTarjetaEditar;
+use App\Actions\GastosTarjetas\GastoTarjetaConsultar;
 use App\Actions\GastosTarjetas\GastoTarjetaExcel;
 use App\Actions\GastosTarjetas\ResumenTarjetaLista;
 use App\Actions\GastosTarjetas\GastoTarjetaPendiente;
@@ -35,6 +36,11 @@ class GastosTarjetasController extends Controller
     public function getPendientes(Request $request, GastoTarjetaPendiente $action, $id = null)
     {
         return $action->run($request, $id);
+    }
+
+    public function view(GastoTarjetaConsultar $action, $id = null)
+    {
+        return $action->runForView($id);
     }
     
     public function create(GastoTarjetaEditar $action)

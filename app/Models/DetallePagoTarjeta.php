@@ -24,6 +24,11 @@ class DetallePagoTarjeta extends Model
         return $this->belongsTo(\App\Models\CompraTarjeta::class, 'compra_id');
     }
 
+    public function pago() : \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(\App\Models\PagoTarjeta::class, 'pago_id');
+    }
+
     public function importeFormat(): Attribute
     {
         return Attribute::make(
@@ -49,6 +54,20 @@ class DetallePagoTarjeta extends Model
     {
         return Attribute::make(
             get: fn () => $this->compra->descripcion_categoria ?? ''
+        );
+    }
+
+    public function pagoFecha(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->pago->fechaPagoFormat ?? ''
+        );
+    }
+
+    public function pagoPeriodo(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->pago->periodoFormat ?? ''
         );
     }
 

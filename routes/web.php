@@ -133,6 +133,7 @@ Route::post('gasto_tarjeta/guardar',            [GastosTarjetasController::class
 Route::get('gasto_tarjeta/editar/{id}',         [GastosTarjetasController::class, 'edit']);
 Route::get('gasto_tarjeta/borrar/{id}',         [GastosTarjetasController::class, 'delete']);
 Route::post('gasto_tarjeta/borrar',             [GastosTarjetasController::class, 'saveDelete'])->name('gasto_tarjeta.borrar');
+Route::get('gasto_tarjeta/consultar/{id}',      [GastosTarjetasController::class, 'view']);
 
 Route::get('debitos_tarjetas',                  [DebitosTarjetasController::class, 'index'])->name('debitos_tarjetas');
 Route::get('debitos_tarjetas_data/{id?}',       [DebitosTarjetasController::class, 'getData']);
